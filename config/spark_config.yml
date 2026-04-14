@@ -1,0 +1,32 @@
+# ============================================================
+# Spark Structured Streaming Configuration
+# ============================================================
+
+spark:
+  # Application settings
+  app_name: "SentimentStreamProcessor"
+  master: "local[*]"                      # Use all available cores locally
+
+  # Kafka integration package (Spark 3.5.x compatible)
+  packages:
+    - "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1"
+
+  # Structured Streaming settings
+  streaming:
+    trigger_interval: "5 seconds"         # Micro-batch interval
+    checkpoint_location: "./checkpoints/sentiment-stream"
+    output_mode: "append"
+
+  # Kafka source configuration
+  kafka:
+    subscribe: "social-sentiment"
+    starting_offsets: "latest"
+    max_offsets_per_trigger: 1000         # Max records per micro-batch
+    fail_on_data_loss: false
+
+  # Performance tuning
+  tuning:
+    shuffle_partitions: 4
+    serializer: "org.apache.spark.serializer.KryoSerializer"
+    adaptive_enabled: true
+    log_level: "WARN"

@@ -1,0 +1,32 @@
+# ============================================================
+# Kafka Configuration
+# ============================================================
+
+kafka:
+  # Broker connection
+  bootstrap_servers: "localhost:9092"
+  
+  # Topic settings
+  topic:
+    name: "social-sentiment"
+    partitions: 3
+    replication_factor: 1
+  
+  # Consumer group
+  consumer:
+    group_id: "sentiment-consumer-group"
+    auto_offset_reset: "latest"           # Start from latest messages
+    enable_auto_commit: true
+    auto_commit_interval_ms: 5000
+    max_poll_records: 500
+  
+  # Producer settings
+  producer:
+    acks: "all"                           # Wait for all replicas
+    retries: 3
+    batch_size: 16384                     # 16 KB batch size
+    linger_ms: 10                         # Wait up to 10ms to batch
+    buffer_memory: 33554432               # 32 MB buffer
+    compression_type: "gzip"
+    key_serializer: "org.apache.kafka.common.serialization.StringSerializer"
+    value_serializer: "org.apache.kafka.common.serialization.StringSerializer"

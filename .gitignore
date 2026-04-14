@@ -1,0 +1,50 @@
+# ============================================================
+# .gitignore — SentimentStream
+# ============================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.env
+
+# ML Model weights (too large for git — use Git LFS or download separately)
+models/emotion_model/emotion_model_final/full_model.pt
+models/emotion_model/emotion_model_final/model.safetensors
+
+# Database
+*.db
+*.sqlite3
+
+# Spark checkpoints
+checkpoints/
+
+# Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Debug/test output
+check_keys_output.txt
